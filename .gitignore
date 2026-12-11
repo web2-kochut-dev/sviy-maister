@@ -43,3 +43,6 @@ __screenshots__/
 Thumbs.db
 
 .deploy.lock
+
+# Server-only compose override (holds the n8n lead webhook address)
+docker-compose.override.yml

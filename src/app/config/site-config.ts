@@ -20,6 +20,6 @@ export const SITE_CONFIG = {
    * Фронт шле сюди POST з JSON-заявкою.
    */
   // Власний серверний ендпоінт (src/server/lead-endpoint.ts): перевіряє заявку й пересилає в n8n.
-  // Адреса вебхука n8n — змінна LEAD_WEBHOOK_URL контейнера (docker-compose.yml), у браузері її немає.
+  // Адреса вебхука n8n — змінна LEAD_WEBHOOK_URL контейнера (серверний docker-compose.override.yml, поза git), у браузері її немає.
   leadWebhookUrl: '/api/lead',
 } as const;

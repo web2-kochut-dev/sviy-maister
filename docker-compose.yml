@@ -18,8 +18,9 @@ services:
       NODE_ENV: production
       PORT: 80
       TZ: Europe/Kyiv
-      # Форми сайту: /api/lead перевіряє заявку й пересилає її сюди (n8n).
-      LEAD_WEBHOOK_URL: https://n8n.kochut.dev/webhook/svoyi-u-lvovi-8bd11f4c-1d4f-45ee-afd1-5126e85fec52-form
+      # Форми сайту: /api/lead перевіряє заявку й пересилає її у вебхук n8n.
+      # Адреса вебхука (LEAD_WEBHOOK_URL) у git не зберігається: вона лежить лише на сервері
+      # в docker-compose.override.yml, який compose підхоплює сам. Без неї /api/lead вимкнено.
     logging:
       driver: json-file
       options:
