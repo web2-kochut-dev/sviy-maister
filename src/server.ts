@@ -7,22 +7,31 @@ import {
 import express from 'express';
 import { join } from 'node:path';
 
+import { leadEndpoint } from './server/lead-endpoint';
+
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Forms: the browser posts to /api/lead; the checked lead is forwarded to the
+ * automation webhook (n8n). The webhook address lives only on the server.
  */
+const leadWebhookUrl = process.env['LEAD_WEBHOOK_URL'];
+if (leadWebhookUrl) {
+  app.use(
+    '/api/lead',
+    leadEndpoint({
+      site: 'sviy-maister.com',
+      webhookUrl: leadWebhookUrl,
+      // The n8n workflow was built for the old browser request, which sent JSON as text/plain.
+      forwardContentType: 'text/plain;charset=utf-8',
+    }),
+  );
+} else {
+  console.warn('LEAD_WEBHOOK_URL is not set: /api/lead is disabled, forms will not be delivered.');
+}
 
 /**
  * Serve static files from /browser

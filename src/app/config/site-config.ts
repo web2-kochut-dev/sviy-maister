@@ -19,7 +19,7 @@ export const SITE_CONFIG = {
    * URL вебхука автоматизації (Google Sheets + Telegram).
    * Фронт шле сюди POST з JSON-заявкою.
    */
-  // Production webhook n8n для доставки заявок.
-  leadWebhookUrl:
-    'https://n8n.kochut.dev/webhook/svoyi-u-lvovi-8bd11f4c-1d4f-45ee-afd1-5126e85fec52-form',
+  // Власний серверний ендпоінт (src/server/lead-endpoint.ts): перевіряє заявку й пересилає в n8n.
+  // Адреса вебхука n8n — змінна LEAD_WEBHOOK_URL контейнера (docker-compose.yml), у браузері її немає.
+  leadWebhookUrl: '/api/lead',
 } as const;

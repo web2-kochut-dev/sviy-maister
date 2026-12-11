@@ -35,6 +35,9 @@ export class LeadService {
   private readonly trafficSource = inject(TrafficSource);
   private readonly analytics = inject(Analytics);
 
+  /** Для серверної пастки на ботів: скільки відвідувач уже на сайті. */
+  private readonly openedAt = Date.now();
+
   /** Остання надіслана заявка — для сторінки подяки. */
   readonly lastLead = signal<Lead | null>(null);
 
@@ -83,10 +86,8 @@ export class LeadService {
   }
 
   /**
-   * Доставка на вебхук. Використовуємо `text/plain` + `no-cors`: це «простий»
-   * запит без preflight, який приймають Google Apps Script, n8n, Make тощо.
-   * Відповідь непрозора (opaque) — тому успіх визначаємо за фактом відправки;
-   * форму все одно ведемо до сторінки подяки, а помилки логуємо.
+   * Доставка на власний ендпоінт `/api/lead` (сервер перевіряє й пересилає в n8n).
+   * Форму все одно ведемо до сторінки подяки, а помилки логуємо.
    */
   private async deliver(payload: LeadPayload): Promise<void> {
     const url = SITE_CONFIG.leadWebhookUrl;
@@ -97,13 +98,16 @@ export class LeadService {
     }
 
     try {
-      await fetch(url, {
+      const response = await fetch(url, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/json' },
+        // Пастки для ботів, які перевіряє /api/lead: `hp` лишається порожнім, `t` — мс на сайті.
+        body: JSON.stringify({ ...payload, hp: '', t: Date.now() - this.openedAt }),
         keepalive: true,
       });
+      if (!response.ok) {
+        console.error('[LeadService] Сервер не прийняв заявку:', response.status);
+      }
     } catch (error) {
       console.error('[LeadService] Не вдалося надіслати заявку на вебхук:', error);
     }
