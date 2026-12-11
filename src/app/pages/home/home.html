@@ -14,33 +14,43 @@
     ></video>
     <div class="hero-scrim"></div>
   </div>
-  <div class="container hero-content">
-    <p-tag [value]="hero.eyebrow" severity="warn" reveal />
-    <h1 reveal [revealDelay]="60">{{ hero.title }}</h1>
-    <p class="hero-subtitle" reveal [revealDelay]="120">{{ hero.subtitle }}</p>
-    <div class="hero-actions" reveal [revealDelay]="180">
-      <p-button
-        [label]="hero.ctaPrimary"
-        icon="pi pi-phone"
-        size="large"
-        styleClass="cta-accent"
-        (onClick)="openLeadDialog()"
-      />
-      <p-button
-        [label]="hero.ctaSecondary"
-        icon="pi pi-arrow-down"
-        size="large"
-        [outlined]="true"
-        styleClass="cta-ghost"
-        (onClick)="scrollTo('services')"
-      />
+  <div class="container hero-container">
+    <div class="hero-content">
+      <h1 reveal [revealDelay]="60">{{ hero.title }}</h1>
+      <p class="hero-subtitle" reveal [revealDelay]="120">{{ hero.subtitle }}</p>
+      <div class="hero-actions" reveal [revealDelay]="180">
+        <p-button
+          [label]="hero.ctaPrimary"
+          icon="pi pi-envelope"
+          size="large"
+          styleClass="cta-accent"
+          (onClick)="openLeadDialog()"
+        />
+        <p-button
+          [label]="hero.ctaSecondary"
+          icon="pi pi-arrow-down"
+          size="large"
+          [outlined]="true"
+          styleClass="cta-ghost"
+          (onClick)="scrollTo('services')"
+        />
+      </div>
+      <ul class="hero-badges" reveal [revealDelay]="240">
+        @for (badge of heroBadges; track badge) {
+          <li><i class="pi pi-check-circle" aria-hidden="true"></i> {{ badge }}</li>
+        }
+      </ul>
     </div>
-    <ul class="hero-badges" reveal [revealDelay]="240">
-      @for (badge of heroBadges; track badge) {
-        <li><i class="pi pi-check-circle" aria-hidden="true"></i> {{ badge }}</li>
-      }
-    </ul>
   </div>
+  <button
+    type="button"
+    class="hero-scroll"
+    (click)="scrollTo('services')"
+    aria-label="Перейти до послуг"
+  >
+    <span class="hero-scroll-mouse" aria-hidden="true"><span></span></span>
+    <span>Гортайте, щоб дізнатися більше</span>
+  </button>
 </section>
 
 <!-- Why us / Trust -->
@@ -52,7 +62,7 @@
       @for (item of whyItems; track item.title; let i = $index) {
         <div class="why-card" reveal [revealDelay]="i * 90">
           <span class="why-icon">
-            <app-brand-icon [name]="item.iconKey" [size]="24" />
+            <app-brand-icon [name]="item.iconKey" [size]="32" />
           </span>
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
@@ -141,9 +151,6 @@
         </div>
       }
     </div>
-    <p class="pricing-footnote" reveal>
-      <i class="pi pi-info-circle" aria-hidden="true"></i> {{ pricingSection.note }}
-    </p>
   </div>
 </section>
 
@@ -153,9 +160,13 @@
     <div class="promo-grid">
       @for (promo of promos; track promo.title; let i = $index) {
         <div class="promo-card" reveal [revealDelay]="i * 100">
-          <p-tag [value]="promo.badge" severity="success" />
-          <h3>{{ promo.title }}</h3>
-          <p>{{ promo.text }}</p>
+          <div class="promo-content">
+            <p-tag [value]="promo.badge" severity="success" />
+            <div>
+              <h3>{{ promo.title }}</h3>
+              <p>{{ promo.text }}</p>
+            </div>
+          </div>
           <p-button
             [label]="promoCta"
             [icon]="promo.icon"
@@ -215,37 +226,22 @@
   <div class="container">
     <h2 reveal>{{ contacts.title }}</h2>
     <p class="section-subtitle" reveal [revealDelay]="80">{{ contacts.subtitle }}</p>
-    <p-card styleClass="contact-card" reveal [revealDelay]="140">
-      <div class="contact-inner">
-        <div class="contact-person">
-          <i class="pi pi-phone contact-avatar" aria-hidden="true"></i>
-          <div>
-            <strong>{{ contacts.contactName }}</strong>
-            <span class="review-meta">{{ contacts.contactRole }}</span>
-          </div>
-        </div>
-        <p-divider />
-        <a class="contact-phone" [href]="contacts.phoneHref">{{ contacts.phone }}</a>
-        <p class="contact-hours">
-          <i class="pi pi-clock" aria-hidden="true"></i>
-          {{ contacts.hours }}
-        </p>
-        <a [href]="contacts.phoneHref" class="contact-call-link">
-          <p-button
-            [label]="contacts.cta"
-            icon="pi pi-phone"
-            size="large"
-            styleClass="cta-accent w-full"
-          />
-        </a>
-        <p-button
-          label="Або залишіть заявку — передзвонимо самі"
-          icon="pi pi-envelope"
-          [text]="true"
-          (onClick)="openLeadDialog()"
-        />
+    <div class="contact-cta" reveal [revealDelay]="140">
+      <a class="contact-phone" [href]="contacts.phoneHref">
+        <span class="contact-avatar"><i class="pi pi-phone" aria-hidden="true"></i></span>
+        <span>
+          <small>На зв’язку щодня</small>
+          <strong>{{ contacts.phone }}</strong>
+        </span>
+      </a>
+      <p class="contact-hours">
+        <i class="pi pi-clock" aria-hidden="true"></i>
+        {{ contacts.hours }}
+      </p>
+      <div class="contact-actions">
+        <p-button label="Залишити заявку" icon="pi pi-envelope" styleClass="cta-accent" (onClick)="openLeadDialog()" />
       </div>
-    </p-card>
+    </div>
   </div>
 </section>
 
@@ -287,8 +283,8 @@
   }
   <ng-template pTemplate="footer">
     <p-button
-      label="Викликати майстра"
-      icon="pi pi-phone"
+      label="Залишити заявку"
+      icon="pi pi-envelope"
       styleClass="cta-accent w-full"
       (onClick)="requestFromService()"
     />

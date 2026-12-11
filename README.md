@@ -9,6 +9,20 @@ npm install
 npm start
 ```
 
+## Розгортання на сервері
+
+Проєкт запускається в Docker і підключається до спільної мережі
+`proxy_net`, яку використовує Nginx Proxy Manager.
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+До підключення домену сайт доступний за адресою `http://<server-ip>:3005/`.
+Коли домен буде готовий, у Nginx Proxy Manager потрібно створити proxy host
+на `svoyi-u-lvovi-web:80` і випустити SSL-сертифікат.
+
 ## AI-інструменти (Claude Code)
 
 - **Skills**: `.claude/skills/angular-developer`, `.claude/skills/angular-new-app` — офіційні скіли Angular (github.com/angular/skills)

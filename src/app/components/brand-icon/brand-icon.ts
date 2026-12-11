@@ -7,6 +7,19 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
   selector: 'app-brand-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [
+    `
+      :host {
+        display: inline-flex;
+        line-height: 0;
+        vertical-align: middle;
+      }
+
+      svg {
+        display: block;
+      }
+    `,
+  ],
   template: `
     <svg
       [attr.width]="size()"

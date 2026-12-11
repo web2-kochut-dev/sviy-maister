@@ -47,13 +47,13 @@ export class LeadDialog {
 
   protected readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
-    phone: ['', [Validators.required, Validators.pattern(/^\d{2} \d{3} \d{2} \d{2}$/)]],
+    phone: ['', [Validators.required, Validators.pattern(/^0\d{2} \d{3} \d{2} \d{2}$/)]],
     service: ['', Validators.required],
     details: [''],
-    callTime: [''],
+    callTime: ['', Validators.required],
   });
 
-  protected invalid(controlName: 'name' | 'phone' | 'service'): boolean {
+  protected invalid(controlName: 'name' | 'phone' | 'service' | 'callTime'): boolean {
     const control = this.form.controls[controlName];
     return control.invalid && (control.touched || control.dirty);
   }
@@ -73,7 +73,7 @@ export class LeadDialog {
       const value = this.form.getRawValue();
       await this.leadService.submit({
         name: value.name.trim(),
-        phone: '+380 ' + value.phone.trim(),
+        phone: '+38 ' + value.phone.trim(),
         service: value.service,
         details: value.details.trim() || undefined,
         callTime: value.callTime || undefined,

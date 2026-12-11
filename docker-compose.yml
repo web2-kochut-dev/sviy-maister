@@ -1,0 +1,22 @@
+# Тимчасовий доступ без домену: http://<server-ip>:3005/
+# Після додавання домену в Nginx Proxy Manager спрямувати його на
+# svoyi-u-lvovi-web:80 через спільну мережу proxy_net.
+services:
+  web:
+    build:
+      context: .
+      target: production
+    container_name: svoyi-u-lvovi-web
+    restart: always
+    ports:
+      - "3005:80"
+    environment:
+      NODE_ENV: production
+      PORT: 80
+      TZ: Europe/Kyiv
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true

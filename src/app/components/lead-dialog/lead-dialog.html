@@ -11,7 +11,7 @@
 
   <form [formGroup]="form" (ngSubmit)="submit()" class="lead-form" novalidate>
     <div class="field">
-      <label for="lead-name">{{ copy.nameLabel }}</label>
+      <label for="lead-name">{{ copy.nameLabel }} <span class="required-mark" aria-hidden="true">*</span></label>
       <input
         pInputText
         id="lead-name"
@@ -26,15 +26,15 @@
     </div>
 
     <div class="field">
-      <label for="lead-phone">{{ copy.phoneLabel }}</label>
+      <label for="lead-phone">{{ copy.phoneLabel }} <span class="required-mark" aria-hidden="true">*</span></label>
       <p-inputgroup>
         <p-inputgroup-addon>
-          <span class="phone-flag">🇺🇦&nbsp;+380</span>
+          <span class="phone-flag">🇺🇦&nbsp;+38</span>
         </p-inputgroup-addon>
         <p-inputmask
           inputId="lead-phone"
           formControlName="phone"
-          mask="99 999 99 99"
+          mask="099 999 99 99"
           placeholder="__ ___ __ __"
           [class.ng-dirty]="invalid('phone')"
           autocomplete="tel-national"
@@ -46,7 +46,7 @@
     </div>
 
     <div class="field">
-      <label for="lead-service">{{ copy.serviceLabel }}</label>
+      <label for="lead-service">{{ copy.serviceLabel }} <span class="required-mark" aria-hidden="true">*</span></label>
       <p-select
         inputId="lead-service"
         formControlName="service"
@@ -55,7 +55,7 @@
         optionValue="value"
         [placeholder]="copy.servicePlaceholder"
         appendTo="body"
-        styleClass="w-full"
+        [styleClass]="invalid('service') ? 'w-full ng-dirty' : 'w-full'"
       />
       @if (invalid('service')) {
         <small class="field-error">{{ copy.serviceError }}</small>
@@ -69,12 +69,12 @@
         id="lead-details"
         formControlName="details"
         [placeholder]="copy.detailsPlaceholder"
-        rows="3"
+        rows="2"
       ></textarea>
     </div>
 
     <div class="field">
-      <label for="lead-call-time">{{ copy.callTimeLabel }}</label>
+      <label for="lead-call-time">{{ copy.callTimeLabel }} <span class="required-mark" aria-hidden="true">*</span></label>
       <p-select
         inputId="lead-call-time"
         formControlName="callTime"
@@ -83,9 +83,12 @@
         optionValue="value"
         [placeholder]="copy.callTimePlaceholder"
         appendTo="body"
-        styleClass="w-full"
+        [styleClass]="invalid('callTime') ? 'w-full ng-dirty' : 'w-full'"
         [showClear]="true"
       />
+      @if (invalid('callTime')) {
+        <small class="field-error">{{ copy.callTimeError }}</small>
+      }
     </div>
   </form>
 

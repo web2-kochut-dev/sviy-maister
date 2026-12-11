@@ -19,5 +19,7 @@ export const SITE_CONFIG = {
    * URL вебхука автоматизації (Google Sheets + Telegram).
    * Фронт шле сюди POST з JSON-заявкою.
    */
-  leadWebhookUrl: '',
+  // Production webhook n8n для доставки заявок.
+  leadWebhookUrl:
+    'https://n8n.kochut.dev/webhook/svoyi-u-lvovi-8bd11f4c-1d4f-45ee-afd1-5126e85fec52-form',
 } as const;

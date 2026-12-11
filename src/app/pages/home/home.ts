@@ -1,18 +1,18 @@
 import {
   Component,
   ElementRef,
+  PLATFORM_ID,
   afterNextRender,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
 import { CarouselModule } from 'primeng/carousel';
 import { DialogModule } from 'primeng/dialog';
 import { TagModule } from 'primeng/tag';
 import { RatingModule } from 'primeng/rating';
-import { DividerModule } from 'primeng/divider';
 import { FormsModule } from '@angular/forms';
 import { LeadDialog } from '../../components/lead-dialog/lead-dialog';
 import { ReviewDialog } from '../../components/review-dialog/review-dialog';
@@ -43,12 +43,10 @@ import {
   selector: 'app-home',
   imports: [
     ButtonModule,
-    CardModule,
     CarouselModule,
     DialogModule,
     TagModule,
     RatingModule,
-    DividerModule,
     FormsModule,
     LeadDialog,
     ReviewDialog,
@@ -60,6 +58,7 @@ import {
 })
 export class Home {
   private readonly reviewsStore = inject(ReviewsStore);
+  private readonly platformId = inject(PLATFORM_ID);
 
   protected readonly hero = HERO;
   protected readonly heroStats = HERO_STATS;
@@ -94,6 +93,17 @@ export class Home {
   private readonly heroVideo = viewChild<ElementRef<HTMLVideoElement>>('heroVideo');
 
   constructor() {
+    // Рекламні посилання на кшталт /?source=instagram одразу відкривають
+    // форму, щоб скоротити шлях від оголошення до заявки.
+    afterNextRender(() => {
+      if (!isPlatformBrowser(this.platformId)) return;
+
+      const source = new URLSearchParams(window.location.search).get('source')?.trim();
+      if (source) {
+        this.leadDialogVisible.set(true);
+      }
+    });
+
     // Повага до prefers-reduced-motion: зупиняємо фонове відео, лишається постер.
     afterNextRender(() => {
       const video = this.heroVideo()?.nativeElement;
