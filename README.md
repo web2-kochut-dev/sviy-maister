@@ -19,7 +19,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-До підключення домену сайт доступний за адресою `http://<server-ip>:3005/`.
+Сайт доступний через домен `sviy-maister.com`. Порт 3005 слухає лише на `127.0.0.1` (перевірка з сервера: `http://127.0.0.1:3005/`).
 Коли домен буде готовий, у Nginx Proxy Manager потрібно створити proxy host
 на `svoyi-u-lvovi-web:80` і випустити SSL-сертифікат.
 

@@ -9,7 +9,7 @@ services:
     container_name: svoyi-u-lvovi-web
     restart: always
     ports:
-      - "3005:80"
+      - "127.0.0.1:3005:80"
     environment:
       NODE_ENV: production
       PORT: 80
